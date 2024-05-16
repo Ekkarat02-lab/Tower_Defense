@@ -54,9 +54,6 @@ public class BaseEnemy : MonoBehaviour
         HpBar.fillAmount = hp / maxHp;
         if (hp < 0)
         {
-            //TODO + gold
-            //TODO - enemy in scene count
-            
             Destroy(gameObject); // ทำลายเกมอ็อบเจกต์
             return;
         }
