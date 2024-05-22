@@ -116,7 +116,7 @@ MonoBehaviour:
   muzzles:
   - {fileID: 7814727315512390706}
   - {fileID: 301558933620668816}
-  fireRate: 2
+  fireRate: 5
 --- !u!1001 &3923482609058139290
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -10,12 +10,13 @@ public class WaveController : MonoBehaviour
     public GameObject[] enemiesWavePrefab;
 
     // จำนวนศัตรูในแต่ละครั้ง
+    [Header("amount enemies")]
     public int[] enemiesWaveCount;
 
-    // เวลาที่จะรอระหว่างการสร้างศัตรูแต่ละตัว
+    [Header("Time in Building Enemies")]
     public float[] enemiesDelay;
 
-    // เวลาที่จะรอระหว่างการสร้างคลื่นศัตรูถัดไป
+    [Header("Wait in time create new enemies")]
     public float[] waveDelay;
 
     // ดัชนีของคลื่นปัจจุบัน

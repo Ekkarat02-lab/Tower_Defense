@@ -5,29 +5,12 @@ using UnityEngine;
 
 public class TurretBuilder : MonoBehaviour
 {
-    public static TurretBuilder instance;
+    public turretBluePrint basicTurret;
+    public turretBluePrint basic2Turret;
+    public turretBluePrint luancherTurret;
 
-    private void Awake()
-    {
-        if (instance != null)
-        {
-            Destroy(this);
-            return;
-        }
-
-        instance = this;
-    }
-
-    public GameObject basicTurret;
-    public GameObject basic2Turret;
-
-    public GameObject CurretTurret;
-
-    private void Start()
-    {
-        
-    }
-
+    public turretBluePrint CurretTurret;
+    
     public void OnBasicSelect()
     {
         CurretTurret = basicTurret;
@@ -37,4 +20,15 @@ public class TurretBuilder : MonoBehaviour
     {
         CurretTurret = basic2Turret;
     }
+    
+    public void OnLuancherSelecl()
+    {
+        CurretTurret = luancherTurret;
+    }
+}
+[System.Serializable]
+public class turretBluePrint
+{
+    public GameObject prefab;
+    public int price;
 }

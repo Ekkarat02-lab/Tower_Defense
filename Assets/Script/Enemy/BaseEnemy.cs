@@ -16,6 +16,8 @@ public class BaseEnemy : MonoBehaviour
     
     public int currentWaypointIndex = 0; // ดัชนีของจุดที่เดินถึงแล้ว
 
+    public int goldDrop = 25;
+
     public void SetupEnemy(Transform[] waypointInput)
     {
         waypoints = waypointInput;
@@ -28,8 +30,9 @@ public class BaseEnemy : MonoBehaviour
         // ตรวจสอบว่ามาถึงจุดสุดท้ายแล้วหรือไม่
         if (currentWaypointIndex + 1 == waypoints.Length)
         {
-            //TODO - Life
+            GameManager.instance.DecreaselLife(1);
             //TODO - enemy in scene count
+            
             Destroy(gameObject); // ทำลายเกมอ็อบเจกต์
             return;
         }
@@ -54,6 +57,9 @@ public class BaseEnemy : MonoBehaviour
         HpBar.fillAmount = hp / maxHp;
         if (hp < 0)
         {
+            GameManager.instance.AddGold(goldDrop);
+            //TODO - enemy in scene count
+            
             Destroy(gameObject); // ทำลายเกมอ็อบเจกต์
             return;
         }

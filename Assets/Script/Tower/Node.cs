@@ -11,6 +11,7 @@ public class Node : MonoBehaviour
     private Renderer  rend;
     private Color originalColor;
     public Color hoverColor;
+    public Color CantBuildColor;
     private void Start()
     {
         rend = GetComponent<Renderer>();
@@ -21,6 +22,14 @@ public class Node : MonoBehaviour
     {
         if (rend != null)
         {
+            if (GameManager.instance.turretBuilder.CurretTurret != null)
+            {
+                if (GameManager.instance.turretBuilder.CurretTurret.price > GameManager.instance.gold)
+                {
+                    rend.material.SetColor("_BaseColor", CantBuildColor);
+                    return;
+                }
+            }
             rend.material.SetColor("_BaseColor", hoverColor);
         }
     }
@@ -37,23 +46,31 @@ public class Node : MonoBehaviour
     {
         if (Turret != null)
         {
-            //TODO Show PopUp Cannot build here
             Debug.Log("Can't Build turret here!");
             return;
         }
         else
         {
-            if (TurretBuilder.instance.CurretTurret == null)
+            if (GameManager.instance.turretBuilder.CurretTurret == null)
             {
                 Debug.Log("No Turret to build now!");
-                return;
+            }
+            else
+            {
+                if (GameManager.instance.turretBuilder.CurretTurret.price > GameManager.instance.gold)
+                {
+                    Debug.Log("Move Gold require to build!");
+                }
+                else
+                {
+                    GameManager.instance.UseGold(GameManager.instance.turretBuilder.CurretTurret.price);
+                    Turret = Instantiate(GameManager.instance.turretBuilder.CurretTurret.prefab, transform);
+                    Turret.transform.localPosition = Vector3.zero;
+                    Turret.transform.localScale = new Vector3(1, 20, 1);
+                }
             }
 
-            Turret = Instantiate(TurretBuilder.instance.CurretTurret, transform);
-            Turret.transform.localPosition = Vector3.zero;
-            Turret.transform.localScale = new Vector3(1, 20, 1);
-
-            TurretBuilder.instance.CurretTurret = null;
+            GameManager.instance.turretBuilder.CurretTurret = null;
 
         } 
     }
