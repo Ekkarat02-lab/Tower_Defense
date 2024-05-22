@@ -33,11 +33,10 @@ public class Bullet : MonoBehaviour
             {
                 be.TakeDamage(damage);
             }
-            
+
             Destroy(gameObject);
             return;
         }
-        
         transform.Translate(moveDirection.normalized * moveSpeed * Time.deltaTime, Space.World);
     }
 }

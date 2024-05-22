@@ -25,9 +25,15 @@ public class GameManager : MonoBehaviour
 
     public TurretBuilder turretBuilder;
     public WaveController waveController;
+    public NodeUI nodeUI;
 
     public TMP_Text GoldText;
     public TMP_Text LifeText;
+
+    public GameObject winUI;
+    public GameObject loseUI;
+
+    public bool isGameEnd = false;
 
     private void Start()
     {
@@ -56,6 +62,18 @@ public class GameManager : MonoBehaviour
     public void DecreaselLife(int value)
     {
         life -= value;
+        if (life <= 0)
+        {
+            life = 0;
+            loseUI.SetActive(true);
+            isGameEnd = true;
+        }
         LifeText.text = "Life : " + life;
+    }
+
+    public void ShowWinUI()
+    {
+        winUI.SetActive(true);
+        isGameEnd = true;
     }
 }

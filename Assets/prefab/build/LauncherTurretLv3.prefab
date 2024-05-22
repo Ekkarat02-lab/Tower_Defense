@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 797180495835615611}
   - component: {fileID: 8569728624969140998}
   m_Layer: 0
-  m_Name: LauncherTurret
+  m_Name: LauncherTurretLv3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76,15 +76,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f5099957d4847e47af0ed19faac5f9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sellprice: 300
+  upgradeprice: 0
+  upgradePrefab: {fileID: 0}
   target: {fileID: 0}
-  range: 10
+  range: 15
   pathToRotate: {fileID: 3252740672402783667}
-  damage: 10
-  bombRange: 3
+  damage: 30
+  bombRange: 6
   missilePrefab: {fileID: 5923264814881500923, guid: c9bc2310008c36543adaf2d6343c83a5,
     type: 3}
   muzzle: {fileID: 8267729770039301036}
-  fireRate: 1
+  fireRate: 0.5
 --- !u!1001 &3252740672403171121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149,6 +152,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2300004, guid: 36215181e56dda44b8bb066f0715cfd9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f7ac94f5d59c734438e3c924237bbca4, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

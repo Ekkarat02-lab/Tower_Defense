@@ -9,8 +9,7 @@ public class Missile : MonoBehaviour
     private float bombRange = 3f;
 
     public float moveSpeed = 15f;
-    
-    // Start is called before the first frame update
+
     public void SetUpMissile(Transform TargetInput, float DamageInput, float BombRamgeInput)
     {
         target = TargetInput;
@@ -18,7 +17,6 @@ public class Missile : MonoBehaviour
         bombRange = BombRamgeInput;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (target == null)

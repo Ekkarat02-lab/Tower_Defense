@@ -6,12 +6,13 @@ using UnityEngine.UIElements;
 
 public class Node : MonoBehaviour
 {
-    public GameObject Turret;
+    public BaseTurret myTurret;
     
     private Renderer  rend;
     private Color originalColor;
     public Color hoverColor;
     public Color CantBuildColor;
+    
     private void Start()
     {
         rend = GetComponent<Renderer>();
@@ -20,6 +21,8 @@ public class Node : MonoBehaviour
 
     private void OnMouseEnter()
     {
+        if(GameManager.instance.isGameEnd)
+            return;
         if (rend != null)
         {
             if (GameManager.instance.turretBuilder.CurretTurret != null)
@@ -44,13 +47,14 @@ public class Node : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (Turret != null)
+        if (myTurret != null)
         {
-            Debug.Log("Can't Build turret here!");
+            GameManager.instance.nodeUI.ShowNodeUI(this);
             return;
         }
         else
         {
+            GameManager.instance.nodeUI.HideNodeUI();
             if (GameManager.instance.turretBuilder.CurretTurret == null)
             {
                 Debug.Log("No Turret to build now!");
@@ -64,14 +68,38 @@ public class Node : MonoBehaviour
                 else
                 {
                     GameManager.instance.UseGold(GameManager.instance.turretBuilder.CurretTurret.price);
-                    Turret = Instantiate(GameManager.instance.turretBuilder.CurretTurret.prefab, transform);
-                    Turret.transform.localPosition = Vector3.zero;
-                    Turret.transform.localScale = new Vector3(1, 20, 1);
+                    myTurret = Instantiate(GameManager.instance.turretBuilder.CurretTurret.prefab, transform).GetComponent<BaseTurret>();
+                    myTurret.transform.localPosition = Vector3.zero;
+                    myTurret.transform.localScale = new Vector3(1, 20, 1);
                 }
             }
-
             GameManager.instance.turretBuilder.CurretTurret = null;
-
         } 
+    }
+
+    public void OnSellTurret()
+    {
+        if(myTurret == null)
+            return;
+        GameManager.instance.AddGold(myTurret.sellprice);
+        Destroy(myTurret.gameObject);
+        myTurret = null;
+    }
+
+    public void OnUpgradeTurret()
+    {
+        if(myTurret == null || myTurret.upgradePrefab == null)
+            return;
+        if (GameManager.instance.gold < myTurret.upgradeprice)
+        {
+            Debug.Log("Move Gold require to Upgrade!");
+            return;
+        }
+        GameManager.instance.UseGold(myTurret.upgradeprice);
+        BaseTurret tempTurret = myTurret;
+        myTurret = Instantiate(myTurret.upgradePrefab, transform).GetComponent<BaseTurret>();
+        myTurret.transform.localPosition = Vector3.zero;
+        myTurret.transform.localScale = new Vector3(1, 20, 1);
+        Destroy(tempTurret.gameObject);
     }
 }

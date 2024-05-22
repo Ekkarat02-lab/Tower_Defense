@@ -10,44 +10,51 @@ public class BaseEnemy : MonoBehaviour
     private float hp;
     public Image HpBar;
     
-    public float WalkSpeed = 3f; // ความเร็วในการเดิน
+    public float WalkSpeed = 3f;
     
-    public Transform[] waypoints; // จุดที่ต้องผ่าน
+    public Transform[] waypoints;
     
-    public int currentWaypointIndex = 0; // ดัชนีของจุดที่เดินถึงแล้ว
+    public int currentWaypointIndex = 0;
 
     public int goldDrop = 25;
 
+    private bool isDie = false;
+
     public void SetupEnemy(Transform[] waypointInput)
     {
+        GameManager.instance.waveController.allEnemiesInScene++;
+        
         waypoints = waypointInput;
         hp = maxHp;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // ตรวจสอบว่ามาถึงจุดสุดท้ายแล้วหรือไม่
-        if (currentWaypointIndex + 1 == waypoints.Length)
+        if (GameManager.instance.isGameEnd)
         {
-            GameManager.instance.DecreaselLife(1);
-            //TODO - enemy in scene count
-            
-            Destroy(gameObject); // ทำลายเกมอ็อบเจกต์
+            Destroy(gameObject);
             return;
         }
-        
-        // คำนวณทิศทางการเคลื่อนที่ไปยังจุดต่อไป
+        if (currentWaypointIndex + 1 == waypoints.Length)
+        {
+            if (!isDie)
+            {
+                GameManager.instance.DecreaselLife(1);
+                GameManager.instance.waveController.allEnemiesInScene--;
+            
+                Destroy(gameObject);
+                isDie = true;
+                return;
+            }
+        }
         Vector3 moveDirection = waypoints[currentWaypointIndex + 1].position - transform.position;
 
-        // ตรวจสอบว่าระยะทางถึงจุดปลายทางน้อยกว่าหรือเท่ากับระยะที่จะเคลื่อนที่ในเฟรมนี้หรือไม่
         if (moveDirection.magnitude <= WalkSpeed * Time.deltaTime)
         {
-            currentWaypointIndex++; // เลื่อนดัชนีจุดที่เดินถึงแล้ว
-            transform.position = waypoints[currentWaypointIndex].position; // ย้ายไปยังจุดถัดไป
+            currentWaypointIndex++;
+            transform.position = waypoints[currentWaypointIndex].position;
         }
-        
-        // เคลื่อนที่ตัวเองไปในทิศทางที่กำหนดด้วยความเร็วและเวลาเฟรม
+
         transform.Translate(moveDirection.normalized * WalkSpeed * Time.deltaTime, Space.World);
     }
 
@@ -57,11 +64,13 @@ public class BaseEnemy : MonoBehaviour
         HpBar.fillAmount = hp / maxHp;
         if (hp < 0)
         {
-            GameManager.instance.AddGold(goldDrop);
-            //TODO - enemy in scene count
-            
-            Destroy(gameObject); // ทำลายเกมอ็อบเจกต์
-            return;
+            if (!isDie)
+            {
+                GameManager.instance.AddGold(goldDrop);
+                GameManager.instance.waveController.allEnemiesInScene--;
+                Destroy(gameObject);
+                return;
+            }
         }
     }
 }

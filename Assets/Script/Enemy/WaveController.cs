@@ -4,12 +4,11 @@ using UnityEngine;
 
 public class WaveController : MonoBehaviour
 {
-    public bool isWaveEnd = false; // สถานะของการทำงานของคลาส WaveController
-
-    // อ็อบเจกต์ของศัตรูที่จะสร้างในคลื่นแต่ละครั้ง
+    public bool isWaveEnd = false;
+    public int allEnemiesInScene = 0;
+    
     public GameObject[] enemiesWavePrefab;
-
-    // จำนวนศัตรูในแต่ละครั้ง
+    
     [Header("amount enemies")]
     public int[] enemiesWaveCount;
 
@@ -18,64 +17,60 @@ public class WaveController : MonoBehaviour
 
     [Header("Wait in time create new enemies")]
     public float[] waveDelay;
-
-    // ดัชนีของคลื่นปัจจุบัน
+    
     public int currentWaveIndex = 0;
-
-    // ตัวนับเวลา
+    
     public float timer = 0f;
-
-    // จำนวนศัตรูปัจจุบันที่มีอยู่ในฉาก
     public int currentEnemiesCount = 0;
-
-    // จุดที่ศัตรูจะเดินไป
+    
     public Transform[] waypoints;
 
-    // Start is called before the first frame update
     void Start()
     {
-        // ตั้งค่าเริ่มต้นของตัวนับเวลา
         timer = 3f;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // ตรวจสอบว่าเราอยู่ในคลื่นสุดท้ายหรือไม่
-        if (currentWaveIndex == enemiesWavePrefab.Length)
+        if (GameManager.instance.isGameEnd)
         {
-            isWaveEnd = true; // ตั้งค่าว่าคลื่นสิ้นสุดแล้ว
             return;
         }
-
-        // ตรวจสอบเวลาที่เหลือ
+        if (isWaveEnd && allEnemiesInScene <= 0)
+        {
+            GameManager.instance.ShowWinUI();
+        }
+        if (currentWaveIndex == enemiesWavePrefab.Length)
+        {
+            isWaveEnd = true;
+            return;
+        }
+        
         if (timer <= 0)
         {
-            // สร้างศัตรู
             GameObject enemyObj = Instantiate(enemiesWavePrefab[currentWaveIndex], waypoints[0].position, transform.rotation);
-            BaseEnemy be = enemyObj.GetComponent<BaseEnemy>(); // หาคลาส BaseEnemy ในศัตรูที่สร้างขึ้น
+            BaseEnemy be = enemyObj.GetComponent<BaseEnemy>();
             if (be != null)
             {
-                be.SetupEnemy(waypoints); // ตั้งค่าจุดเดินทางให้กับศัตรู
+                be.SetupEnemy(waypoints);
             }
             else
             {
-                Destroy(enemyObj); // ทำลายศัตรูหากไม่พบคลาส BaseEnemy
+                Destroy(enemyObj);
             }
-            currentEnemiesCount++; // เพิ่มจำนวนศัตรูที่มีในฉาก
-            timer = enemiesDelay[currentWaveIndex]; // ตั้งเวลารอถัดไป
+            currentEnemiesCount++;
+            timer = enemiesDelay[currentWaveIndex];
 
-            // ตรวจสอบว่าศัตรูในคลื่นปัจจุบันทุกตัวถูกสร้างแล้วหรือไม่
             if (currentEnemiesCount == enemiesWaveCount[currentWaveIndex])
             {
-                currentEnemiesCount = 0; // รีเซ็ตจำนวนศัตรูในคลื่นปัจจุบัน
-                timer = waveDelay[currentWaveIndex]; // ตั้งเวลารอถัดไป
-                currentWaveIndex++; // เลื่อนไปยังคลื่นถัดไป
+                currentEnemiesCount = 0;
+                timer = waveDelay[currentWaveIndex];
+                currentWaveIndex++;
             }
         }
         else
         {
-            timer -= Time.deltaTime; // ลดเวลาตามเฟรม
+            timer -= Time.deltaTime;
         }
     }
 }

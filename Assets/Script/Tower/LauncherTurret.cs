@@ -17,14 +17,12 @@ public class LauncherTurret : BaseTurret
     public float fireRate = 0.5f;
 
     private float fireTimer;
-    
-    // Start is called before the first frame update
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     public override void Update()
     {
         base.Update();
@@ -52,7 +50,5 @@ public class LauncherTurret : BaseTurret
         {
             missile.SetUpMissile(target.transform, damage,bombRange);
         }
-
-
     }
 }
