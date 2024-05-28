@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -34,6 +35,9 @@ public class GameManager : MonoBehaviour
     public GameObject loseUI;
 
     public bool isGameEnd = false;
+    
+    public bool isFastForward = false;
+    public GameObject fastforwardBorder;
 
     private void Start()
     {
@@ -75,5 +79,43 @@ public class GameManager : MonoBehaviour
     {
         winUI.SetActive(true);
         isGameEnd = true;
+
+        int mybuildIndex = SceneManager.GetActiveScene().buildIndex;
+        PlayerPrefs.SetInt("LEVELPASS", mybuildIndex);
+    }
+    
+    public void GoToHome()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+    public void OnRetryBtnClick()
+    {
+        int sceneBuild  = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(sceneBuild);
+    }
+
+    public void OnNextLevelBtnClick()
+    {
+        int sceneBuild  = SceneManager.GetActiveScene().buildIndex;
+        if(SceneManager.sceneCountInBuildSettings < sceneBuild)
+            return;
+        sceneBuild++;
+        SceneManager.LoadScene(sceneBuild);
+    }
+
+    public void OnFFBtnClick()
+    {
+        if (isFastForward)
+        {
+            isFastForward = false;
+            Time.timeScale = 1f;
+        }
+        else
+        {
+            isFastForward = true;
+            Time.timeScale = 2f;
+        }
+        fastforwardBorder.SetActive(isFastForward);
     }
 }
